@@ -1,9 +1,14 @@
 import secrets
+import json
+from fastapi.responses import StreamingResponse
+from .agent import run_agent_events
 from typing import Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 from .auth import generate_token, get_current_user, get_optional_user, hash_password, verify_password
 from .database import Base, engine, get_db
@@ -118,6 +123,13 @@ def serialize_user(user: User) -> dict:
 @app.get("/api/health")
 def health():
     return {"status": "ok", "service": "twiggy-commerce-api"}
+
+FRONTEND_INDEX = Path(__file__).resolve().parents[2] / "frontend" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    return FileResponse(FRONTEND_INDEX)
 
 
 # -------------------- Auth & Profile (M1) --------------------
@@ -343,5 +355,61 @@ def cancel_order(
     if error:
         raise HTTPException(status_code=400, detail=error)
     return order
+
+# -------------------- Genie AI Agent (M4 + G1) --------------------
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessage]
+
+
+@app.post("/api/chat")
+def chat_sync(
+    payload: ChatRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Non-streaming chat endpoint (great for automated evals)."""
+    history = [{"role": m.role, "content": m.content} for m in payload.messages]
+    tool_trace = []
+    reply = ""
+    meta = {}
+    for event in run_agent_events(user, history):
+        if event["type"] in {"tool_call", "tool_result"}:
+            tool_trace.append(event)
+        elif event["type"] == "text":
+            reply = event["content"]
+        elif event["type"] == "done":
+            meta = event
+    return {
+        "reply": reply,
+        "tool_trace": tool_trace,
+        "cart": view_cart_service(db, user),
+        "meta": meta,
+    }
+
+
+@app.post("/api/chat/stream")
+def chat_stream(
+    payload: ChatRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Streaming SSE endpoint emitting live tool_call, tool_result, text, and done events."""
+    history = [{"role": m.role, "content": m.content} for m in payload.messages]
+
+    def event_generator():
+        try:
+            for event in run_agent_events(user, history):
+                if event["type"] == "done":
+                    event["cart"] = view_cart_service(db, user)
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        except Exception as exc:
+            yield f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n"
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")
 
 app.mount("/mcp", get_mcp_asgi_app())
