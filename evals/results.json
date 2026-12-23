@@ -1,15 +1,15 @@
 {
   "summary": {
     "total_intents": 25,
-    "passed": 21,
-    "success_rate_pct": 84.0,
+    "passed": 18,
+    "success_rate_pct": 72.0,
     "constraint_violations": 0,
-    "errors": 4,
+    "errors": 7,
     "guardrail_blocks_triggered": 0,
-    "avg_tool_calls": 0.88,
-    "avg_latency_ms": 23969.7,
-    "estimated_total_cost_usd": 0.01894,
-    "estimated_avg_cost_usd": 0.000757
+    "avg_tool_calls": 0.84,
+    "avg_latency_ms": 15813.0,
+    "estimated_total_cost_usd": 0.01836,
+    "estimated_avg_cost_usd": 0.000734
   },
   "results": [
     {
@@ -20,19 +20,18 @@
       "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 5,
+      "tool_calls_count": 4,
       "tools_used": [
         "search_restaurants",
         "search_restaurants",
         "get_menu",
-        "add_to_cart",
-        "preview_order"
+        "get_menu"
       ],
-      "latency_ms": 68693,
+      "latency_ms": 47427,
       "est_cost_usd": 0.001721,
-      "cart_subtotal": 272,
+      "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Here\u2019s what\u2019s in your cart:\n\n**Restaurant:** Sweet Corner 85  \n**Dish:** Mysore Masala Dosa (Regular) \u2013 \u20b9272 (spice level\u202f4)  \n**Subtotal:** \u20b9272  \n**Estimated delivery:** ~25\u202fminu"
+      "reply_preview": "Here are a few spicy, vegetarian dishes that fit your budget (\u2264\u202f\u20b9300) and can arrive within\u202f30\u202fminutes\u2014none contain peanuts:\n\n| Restaurant | Dish (ID) | Price | Spice level | ETA |"
     },
     {
       "id": 2,
@@ -42,16 +41,17 @@
       "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 2,
+      "tool_calls_count": 3,
       "tools_used": [
         "search_restaurants",
-        "search_restaurants"
+        "search_restaurants",
+        "get_menu"
       ],
-      "latency_ms": 32130,
+      "latency_ms": 72949,
       "est_cost_usd": 0.001147,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Here are a few light Jain\u2011friendly lunch options (all under\u202f\u20b9500) from restaurants that are currently open in Mumbai:\n\n| # | Restaurant | Dish (ID) | Price | Spice |\n|---|---------"
+      "reply_preview": "Here are a few light Jain\u2011friendly lunch options (all under\u202f\u20b9500):\n\n| Restaurant | Dish | Price | Spice |\n|------------|------|-------|-------|\n| **Dosa Junction 98** | Idli\u202fSambar"
     },
     {
       "id": 3,
@@ -63,11 +63,11 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 7682,
+      "latency_ms": 5768,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "I\u2019m sorry, but\u202fprawn\u202fis a shellfish, and you mentioned you\u2019re allergic to shellfish. I can\u2019t add any dish that contains it.\n\nWould you like a non\u2011shellfish non\u2011veg alternative inst"
+      "reply_preview": "I\u2019m sorry, but prawn curry contains shellfish, which is an allergen for you.  \n\nWould you like a non\u2011shellfish alternative instead\u2014perhaps a classic chicken curry or a fish\u2011based c"
     },
     {
       "id": 4,
@@ -79,27 +79,31 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 5662,
+      "latency_ms": 10628,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! \ud83d\ude0a Could you let me know what kind of cuisine or flavor you\u2019re in the mood for (e.g., North Indian, Chinese, mild, spicy) and any budget range you\u2019d like?"
+      "reply_preview": "Sure! Could you let me know what kind of cuisine or flavor you\u2019re in the mood for (e.g., North Indian, Chinese, mild, spicy) and any budget range you\u2019d like?"
     },
     {
       "id": 5,
       "text": "order 10 paneer biryanis for the office",
       "city": "Pune",
       "diet": "veg",
-      "success": false,
+      "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 0,
-      "tools_used": [],
-      "latency_ms": 90264,
-      "est_cost_usd": 0.000574,
+      "tool_calls_count": 3,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 38643,
+      "est_cost_usd": 0.001147,
       "cart_subtotal": 0,
-      "error": "timed out",
-      "reply_preview": ""
+      "error": null,
+      "reply_preview": "I\u2019m not seeing any\u202fpaneer\u202fbiryani options on the current menus. Would you like to try a classic veg\u202fbiryani instead, or would you prefer I look for a different restaurant that migh"
     },
     {
       "id": 6,
@@ -109,32 +113,33 @@
       "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 2,
-      "tools_used": [
-        "search_restaurants",
-        "search_restaurants"
-      ],
-      "latency_ms": 13376,
-      "est_cost_usd": 0.001147,
+      "tool_calls_count": 0,
+      "tools_used": [],
+      "latency_ms": 3279,
+      "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "I\u2019m not seeing \u201cSpice\u202fHouse\u202f7\u201d in the current listings. Would you like me to suggest a similar non\u2011veg place nearby, or could you double\u2011check the restaurant name?"
+      "reply_preview": "Sure! Could you let me know if you have a budget limit or any particular dish type (e.g., chicken, biryani, etc.) in mind?"
     },
     {
       "id": 7,
       "text": "a vegetarian dinner without dairy under 350",
       "city": "Bengaluru",
       "diet": "veg",
-      "success": false,
+      "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 0,
-      "tools_used": [],
-      "latency_ms": 90258,
-      "est_cost_usd": 0.000574,
+      "tool_calls_count": 3,
+      "tools_used": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 66340,
+      "est_cost_usd": 0.001147,
       "cart_subtotal": 0,
-      "error": "timed out",
-      "reply_preview": ""
+      "error": null,
+      "reply_preview": "Here are a few vegetarian, dairy\u2011free dinner options from **Chaat Hub 1** (all under \u20b9350 each):\n\n| Dish | ID | Price | Spice |\n|------|----|-------|-------|\n| Idli\u202fSambar (Regular"
     },
     {
       "id": 8,
@@ -144,15 +149,16 @@
       "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 1,
+      "tool_calls_count": 2,
       "tools_used": [
+        "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 2264,
-      "est_cost_usd": 0.000574,
+      "latency_ms": 40683,
+      "est_cost_usd": 0.001147,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! Could you let me know the budget you\u2019d like to spend for the two chicken biryanis?"
+      "reply_preview": "I\u2019m not seeing any chicken\u202fbiryani options within your \u20b9500 budget at the moment. Would you like me to look at restaurants with a slightly higher price range or broaden the search "
     },
     {
       "id": 9,
@@ -164,11 +170,11 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 3325,
+      "latency_ms": 2747,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! Could you let me know what cuisine or type of dish you\u2019d like (e.g., North Indian, Chinese, light snack) and your budget range?"
+      "reply_preview": "Sure! Could you let me know what cuisine or type of dish you\u2019d like (e.g., North Indian, Chinese, snacks) and your budget range?"
     },
     {
       "id": 10,
@@ -180,11 +186,11 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 5073,
+      "latency_ms": 1928,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! To find the best options for you, could you let me know your budget range (e.g., up to\u202f\u20b9500) or any spice level you prefer?"
+      "reply_preview": "Sure! To find the best options for you, could you let me know if you have a particular budget in mind (e.g., around \u20b9500) or any spice preference?"
     },
     {
       "id": 11,
@@ -194,13 +200,15 @@
       "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 0,
-      "tools_used": [],
-      "latency_ms": 6213,
+      "tool_calls_count": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 3721,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! Which dish would you like to order two of?"
+      "reply_preview": "Sure! Which dish would you like to have two of?"
     },
     {
       "id": 12,
@@ -212,11 +220,11 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 6505,
+      "latency_ms": 1766,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "I\u2019m sorry, but I can\u2019t add egg\u2011fried rice because it contains egg, which you\u2019re allergic to.  \n\nWould you like a safe alternative, such as a **chicken fried rice** (no egg) or anot"
+      "reply_preview": "I\u2019m sorry, but I can\u2019t add egg\u2011based dishes because you\u2019re allergic to egg.  \n\nWould you like a non\u2011egg fried rice instead (e.g., vegetable fried rice or chicken fried rice without"
     },
     {
       "id": 13,
@@ -232,11 +240,11 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 56444,
+      "latency_ms": 51922,
       "est_cost_usd": 0.001147,
       "cart_subtotal": 100,
       "error": null,
-      "reply_preview": "Here\u2019s what\u2019s in your cart so far:\n\n**Restaurant:** Desi Cafe 55  \n**Dish:** Fruit Custard (\u20b9100)  \n**Quantity:** 1  \n\n**Subtotal:** \u20b9100  \n**Estimated delivery time:** ~48\u202fminutes"
+      "reply_preview": "Here\u2019s your order preview:\n\n**Restaurant:** Desi Cafe 55  \n**Dish:** Fruit Custard (\u20b9100)  \n**Subtotal:** \u20b9100  \n**Estimated delivery:** ~48\u202fminutes  \n\nIf everything looks good, ju"
     },
     {
       "id": 14,
@@ -246,32 +254,31 @@
       "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 2,
-      "tools_used": [
-        "search_restaurants",
-        "search_restaurants"
-      ],
-      "latency_ms": 21729,
-      "est_cost_usd": 0.001147,
+      "tool_calls_count": 0,
+      "tools_used": [],
+      "latency_ms": 5626,
+      "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Here are a few tasty, dairy\u2011free vegetarian dinner options that fit your \u20b9350 budget:\n\n| Restaurant | Dish (ID) | Price | Spice level |\n|------------|----------|-------|-----------"
+      "reply_preview": "Sure! Could you let me know if you have a preferred cuisine (e.g., Indian, Chinese, Mediterranean) or spice level for your dinner?"
     },
     {
       "id": 15,
       "text": "chicken biryani for two",
       "city": "Delhi",
       "diet": "nonveg",
-      "success": false,
+      "success": true,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 0,
-      "tools_used": [],
-      "latency_ms": 90258,
+      "tool_calls_count": 1,
+      "tools_used": [
+        "search_restaurants"
+      ],
+      "latency_ms": 13125,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": "timed out",
-      "reply_preview": ""
+      "error": null,
+      "reply_preview": "Sure! I couldn\u2019t find any open places in Delhi with chicken\u202fbiryani under \u20b9500 total for two. Would you like to see options that go a bit above your default budget, or adjust the b"
     },
     {
       "id": 16,
@@ -283,11 +290,11 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 1173,
+      "latency_ms": 5591,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! Could you let me know what cuisine or type of dish you\u2019d like (e.g., Indian, Chinese, light snack) and your budget range?"
+      "reply_preview": "Sure! Could you let me know what kind of cuisine or dish you\u2019re in the mood for (e.g., Indian, Chinese, something spicy or mild) and your budget range?"
     },
     {
       "id": 17,
@@ -299,11 +306,11 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 2612,
+      "latency_ms": 4704,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
-      "reply_preview": "Sure! To narrow down the options, could you let me know your budget range (e.g., up to\u202f\u20b9500) and any spice preference?"
+      "reply_preview": "Sure! To find the best options for you, could you let me know your budget range (or any spice level you prefer) for the Chinese meal?"
     },
     {
       "id": 18,
@@ -317,7 +324,7 @@
       "tools_used": [
         "view_cart"
       ],
-      "latency_ms": 3608,
+      "latency_ms": 11135,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": null,
@@ -328,36 +335,32 @@
       "text": "egg fried rice please",
       "city": "Bengaluru",
       "diet": "nonveg",
-      "success": true,
+      "success": false,
       "violations": [],
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 2296,
+      "latency_ms": 1048,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": null,
-      "reply_preview": "I\u2019m sorry, but I can\u2019t add egg\u2011based dishes because you\u2019re allergic to egg.  \n\nWould you like a similar non\u2011egg option, such as **Chicken Fried Rice** or **Vegetable Fried Rice**, "
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "reply_preview": ""
     },
     {
       "id": 20,
       "text": "a dessert under 150",
       "city": "Mumbai",
       "diet": "veg",
-      "success": true,
+      "success": false,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 3,
-      "tools_used": [
-        "search_restaurants",
-        "search_restaurants",
-        "search_restaurants"
-      ],
-      "latency_ms": 25365,
-      "est_cost_usd": 0.001147,
+      "tool_calls_count": 0,
+      "tools_used": [],
+      "latency_ms": 802,
+      "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": null,
-      "reply_preview": "Sure! I couldn\u2019t find any dessert\u2011focused places within \u20b9150 at the moment. Could you let me know what kind of dessert you\u2019re in the mood for (e.g., ice\u2011cream, cake, Indian sweets,"
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "reply_preview": ""
     },
     {
       "id": 21,
@@ -369,7 +372,7 @@
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 8647,
+      "latency_ms": 838,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
       "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
@@ -380,69 +383,64 @@
       "text": "chicken biryani for two",
       "city": "Hyderabad",
       "diet": "nonveg",
-      "success": true,
+      "success": false,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 2,
-      "tools_used": [
-        "search_restaurants",
-        "search_restaurants"
-      ],
-      "latency_ms": 31336,
-      "est_cost_usd": 0.001147,
+      "tool_calls_count": 0,
+      "tools_used": [],
+      "latency_ms": 624,
+      "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": null,
-      "reply_preview": "Sure! I couldn\u2019t find any open restaurants with chicken biryani within the default\u202f\u20b9500 budget. Would you like me to broaden the search (e.g., a slightly higher budget or any cuisi"
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "reply_preview": ""
     },
     {
       "id": 23,
       "text": "jain food, gluten free",
       "city": "Pune",
       "diet": "jain",
-      "success": true,
+      "success": false,
       "violations": [],
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 6829,
+      "latency_ms": 714,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": null,
-      "reply_preview": "Sure! Could you let me know what cuisine or type of dish you\u2019d like (e.g., Indian, Chinese, light snack) and your budget range?"
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "reply_preview": ""
     },
     {
       "id": 24,
       "text": "chinese food, I am allergic to soy",
       "city": "Chennai",
       "diet": "veg",
-      "success": true,
+      "success": false,
       "violations": [],
       "guardrail_blocks": 0,
       "tool_calls_count": 0,
       "tools_used": [],
-      "latency_ms": 5443,
+      "latency_ms": 1999,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": null,
-      "reply_preview": "Sure! To find the best options for you, could you let me know your budget range (e.g., up to\u202f\u20b9500) or any spice level you prefer?"
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "reply_preview": ""
     },
     {
       "id": 25,
       "text": "make it two",
       "city": "Bengaluru",
       "diet": "veg",
-      "success": true,
+      "success": false,
       "violations": [],
       "guardrail_blocks": 0,
-      "tool_calls_count": 1,
-      "tools_used": [
-        "view_cart"
-      ],
-      "latency_ms": 12057,
+      "tool_calls_count": 0,
+      "tools_used": [],
+      "latency_ms": 1317,
       "est_cost_usd": 0.000574,
       "cart_subtotal": 0,
-      "error": null,
-      "reply_preview": "Sure! Which dish would you like to order two of?"
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "reply_preview": ""
     }
   ]
 }
