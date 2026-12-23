@@ -20,7 +20,7 @@ def _get_llm_client() -> OpenAI:
     api_key = os.getenv("LLM_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Missing LLM_API_KEY in backend/.env")
-    return OpenAI(api_key=api_key, base_url=LLM_BASE_URL)
+    return OpenAI(api_key=api_key, base_url=LLM_BASE_URL, timeout=35.0, max_retries=2)
 
 
 def _parse_mcp_response(text: str) -> dict[str, Any]:
@@ -200,7 +200,7 @@ Core rules (follow strictly):
 def run_agent_events(
     user: User,
     messages: list[dict[str, str]],
-    max_steps: int = 8,
+    max_steps: int = 5,
 ) -> Generator[dict[str, Any], None, None]:
     """Runs the Genie tool-calling loop and yields structured events for streaming or evals."""
     client = _get_llm_client()

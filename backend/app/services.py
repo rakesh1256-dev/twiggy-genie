@@ -88,11 +88,15 @@ def is_dish_allowed_for_diet(dish: Dish, diet: str) -> bool:
     return True  # nonveg allows everything
 
 
+def _norm_allergen(name: str) -> str:
+    return name.strip().lower().rstrip("s")
+
+
 def get_allergen_conflicts(dish: Dish, user_allergens: list[str] | None) -> list[str]:
     if not user_allergens:
         return []
-    user_set = {a.strip().lower() for a in user_allergens if a and a.strip()}
-    dish_set = {a.strip().lower() for a in (dish.allergens or []) if a and a.strip()}
+    user_set = {_norm_allergen(a) for a in user_allergens if a and a.strip()}
+    dish_set = {_norm_allergen(a) for a in (dish.allergens or []) if a and a.strip()}
     return sorted(user_set.intersection(dish_set))
 
 
