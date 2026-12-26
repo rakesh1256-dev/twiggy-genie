@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
@@ -24,6 +25,7 @@ mcp = FastMCP(
     "Twiggy Genie MCP",
     stateless_http=True,
     streamable_http_path="/",
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
 )
 
 
